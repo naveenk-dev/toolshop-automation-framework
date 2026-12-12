@@ -1,11 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+Maven is a build automation and dependency management tool for java projects
+
+Suppose we are developing our Selenium automation framework
+so, need several external libraries such as:
+ ->Selenium WebDriver
+ ->TestNG
+ ->WebDriverManager
+ ->Rest Assured
+ ->Log4j2
+ ->Allure
+ ->ExtentReports
+ ->Apache POI
+without maveen, we'd have to download the required JAR files manually,
+add them to your project, manage their versions, and resolve dependencies
+maven automates most of this process.
+
+note:
+all downloaded artifacts are cached on our laptop @ C:\Users\YourUser\.m2\repository
+-->
+
+<!-- remember this is the project root element of our pom file -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- for modern maven pom files, 4.0.0 is the standard model version -->
+    <!--
+        modelVersion -> POM model format version
+        project.version -> our project's version
+        Maven version -> installed maven software version
+    -->
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- these 3 are called Maven coordinates -->
+    <!-- Combined identity: com.buysft:qa-automation:1.0-SNAPSHOT -->
+    <!-- this identifies the organization, company, or group responsible for the project -->
     <groupId>com.naveen</groupId>
+
+    <!-- artifact ID is also commonly used
+           as the resulting JAR filename
+            qa-automation-1.0-SNAPSHOT.jar
+     -->
     <artifactId>toolshop-automation-framework</artifactId>
+
+    <!-- A SNAPSHOT version indicates that the project is under development and may change
+         A release version such as 1.0 generally represents a stable, released version.
+         1.0-SNAPSHOT represents an ongoing development version-->
     <version>1.0-SNAPSHOT</version>
+
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <selenium.version>4.34.0</selenium.version>
+        <testng.version>7.10.2</testng.version>
+        <webdrivermanager.version>6.3.3</webdrivermanager.version>
+        <log4j.version>2.25.4</log4j.version>
+        <slf4j.version>2.0.17</slf4j.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <version>${selenium.version}</version>
+        </dependency>
+
+        <!-- automatically manages browser driver binaries(exe files),
+        no manual chromedriver.exe downloads -->
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>${webdrivermanager.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core -->
+        <!--actual logging implementation-->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-api -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-api</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-slf4j-impl -->
+        <!--SLF4J 2.x providerr for Log4j2-->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <version>${log4j.version}</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>7.11.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 </project>
